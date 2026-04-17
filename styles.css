@@ -1,0 +1,778 @@
+/* 重置样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 导入字体 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+/* 历史主题配色 - 唐代传统色彩结合现代撞色 */
+:root {
+    --vermillion: #E34234;      /* 朱砂红 - 唐代官服色 */
+    --amber: #FFBF00;           /* 琥珀黄 */
+    --lapis: #1E4D8B;           /* 琉璃蓝 */
+    --jade: #2E8B57;            /* 翡翠绿 */
+    --ink: #1A1A1A;             /* 墨黑 */
+    --parchment: #F7F3E9;       /* 宣纸米白 */
+    --bronze: #CD7F32;          /* 青铜色 */
+    --gold: #D4AF37;            /* 赤金 */
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    overflow-x: hidden;
+    background: linear-gradient(135deg, var(--parchment) 0%, #E8E0D0 100%);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+/* 首页样式 - 撞色拼接设计 */
+.homepage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(45deg, var(--vermillion) 0%, var(--amber) 50%, var(--lapis) 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 几何装饰元素 - 历史纹样现代化 */
+.homepage::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image:
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.1) 2px, transparent 2px),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.1) 1px, transparent 1px),
+        radial-gradient(circle at 60% 20%, rgba(30, 77, 139, 0.2) 3px, transparent 3px);
+    background-size: 100px 100px, 80px 80px, 120px 120px;
+    animation: patternFloat 20s linear infinite;
+}
+
+@keyframes patternFloat {
+    0% { background-position: 0 0, 0 0, 0 0; }
+    100% { background-position: 100px 100px, 80px 80px, 120px 120px; }
+}
+
+/* 顶部导航 - 玻璃拟态效果 */
+.nav-top {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 20px;
+    z-index: 100;
+    padding: 15px 25px;
+    background: rgba(26, 26, 26, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+}
+
+.nav-top:hover {
+    background: rgba(26, 26, 26, 0.95);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.nav-link {
+    font-size: 4vw;
+    text-decoration: none;
+    color: var(--gold);
+    font-weight: 500;
+    position: relative;
+    transition: all 0.3s ease;
+    padding: 5px 15px;
+    border-radius: 25px;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.nav-link:hover {
+    color: var(--amber);
+    background: rgba(227, 66, 52, 0.3);
+    transform: scale(1.05);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--amber);
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav-link:hover::after {
+    width: 80%;
+}
+
+/* 中央名字 - 立体浮雕效果 */
+.center-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+}
+
+.center-name h1 {
+    font-size: 6vw;
+    font-weight: 700;
+    color: var(--parchment);
+    text-shadow:
+        3px 3px 0 var(--vermillion),
+        6px 6px 0 rgba(227, 66, 52, 0.5),
+        0 0 30px rgba(255, 191, 0, 0.7);
+    letter-spacing: 0.1em;
+    padding: 20px 40px;
+    background: rgba(26, 26, 26, 0.2);
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 191, 0, 0.3);
+    font-family: 'Noto Serif SC', serif;
+    position: relative;
+    overflow: hidden;
+}
+
+.center-name h1::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear-gradient(45deg, transparent, rgba(255, 191, 0, 0.1), transparent);
+    z-index: -1;
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* 全屏背景 - 历史质感遮罩 */
+.fullscreen-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.fullscreen-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.6) contrast(1.2) sepia(0.3);
+    transition: transform 10s ease;
+}
+
+.homepage:hover .fullscreen-bg img {
+    transform: scale(1.05);
+}
+
+/* 第二层级页面样式 - 撞色卡片布局 */
+.second-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--parchment) 0%, #F0E6D6 50%, var(--jade) 100%);
+    padding-top: 120px;
+    position: relative;
+}
+
+.second-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(90deg, var(--vermillion), var(--amber), var(--lapis), var(--jade));
+}
+
+.content-area {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.image-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+}
+
+.image-item {
+    position: relative;
+    width: 45%;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.image-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(227, 66, 52, 0.1), rgba(255, 191, 0, 0.1));
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-item:hover::before {
+    opacity: 1;
+}
+
+.image-item:hover {
+    transform: translateY(-15px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+}
+
+.image-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.image-item:hover img {
+    transform: scale(1.1);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    font-size: 1.1vw;
+    color: var(--parchment);
+    background: linear-gradient(135deg, var(--vermillion), var(--bronze));
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 500;
+    font-family: 'Noto Serif SC', serif;
+    z-index: 2;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(255, 191, 0, 0.3);
+    transform: translateX(20px);
+    opacity: 0;
+    transition: all 0.4s ease;
+}
+
+.image-item:hover .image-caption {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* 介绍页面样式 - 唐代卷轴风格 */
+.intro-content {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px;
+    background: linear-gradient(to bottom, var(--parchment) 0%, #F5F1E8 100%);
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    position: relative;
+    border: 3px solid var(--bronze);
+}
+
+.intro-content::before,
+.intro-content::after {
+    content: '';
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: var(--bronze);
+    border-radius: 50%;
+    top: 30px;
+}
+
+.intro-content::before {
+    left: -30px;
+}
+
+.intro-content::after {
+    right: -30px;
+}
+
+.intro-content h2 {
+    font-size: 3.5vw;
+    margin-bottom: 40px;
+    color: var(--vermillion);
+    text-align: center;
+    font-family: 'Noto Serif SC', serif;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.intro-content h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--vermillion), var(--gold), var(--vermillion));
+    border-radius: 2px;
+}
+
+.intro-section {
+    margin-bottom: 40px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 15px;
+    border-left: 5px solid var(--amber);
+    transition: all 0.3s ease;
+}
+
+.intro-section:hover {
+    transform: translateX(10px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.intro-section h3 {
+    font-size: 2.2vw;
+    margin-bottom: 20px;
+    color: var(--lapis);
+    font-family: 'Noto Serif SC', serif;
+    display: flex;
+    align-items: center;
+}
+
+.intro-section h3::before {
+    content: '◆';
+    color: var(--vermillion);
+    margin-right: 15px;
+    font-size: 1.5em;
+}
+
+.intro-section p {
+    font-size: 1.3vw;
+    line-height: 1.8;
+    color: var(--ink);
+    font-weight: 400;
+    text-indent: 2em;
+}
+
+/* 第三层级页面样式 */
+.detail-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bronze) 0%, #B8860B 50%, var(--amber) 100%);
+    padding-top: 100px;
+    position: relative;
+}
+
+.back-link {
+    font-size: 2vw !important;
+    left: 20px;
+    right: auto;
+    background: var(--vermillion) !important;
+    border: 2px solid var(--gold) !important;
+    padding: 8px 20px !important;
+    border-radius: 25px !important;
+}
+
+.detail-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.detail-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.detail-title h2 {
+    font-size: 3.5vw;
+    color: var(--parchment);
+    font-family: 'Noto Serif SC', serif;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+    position: relative;
+    display: inline-block;
+    padding: 20px 40px;
+    background: linear-gradient(135deg, var(--vermillion), var(--lapis));
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.detail-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    padding: 20px;
+}
+
+.detail-gallery img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 3px solid var(--bronze);
+    padding: 5px;
+    background: var(--parchment);
+}
+
+.detail-gallery img:hover {
+    transform: scale(1.08) rotateZ(-1deg);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    border-color: var(--gold);
+    z-index: 10;
+}
+
+/* 装饰性历史元素 */
+.history-decoration {
+    position: fixed;
+    pointer-events: none;
+    opacity: 0.1;
+    z-index: 0;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.decoration-1 {
+    top: 10%;
+    left: 5%;
+    font-size: 150px;
+    color: var(--vermillion);
+    transform: rotateZ(-15deg);
+}
+
+.decoration-2 {
+    bottom: 20%;
+    right: 5%;
+    font-size: 120px;
+    color: var(--lapis);
+    transform: rotateZ(25deg);
+}
+
+.decoration-3 {
+    top: 50%;
+    right: 10%;
+    font-size: 100px;
+    color: var(--jade);
+    transform: rotateZ(-45deg);
+}
+
+/* 聊天功能样式 */
+.chat-widget {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    font-family: 'Inter', sans-serif;
+}
+
+.chat-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--vermillion), var(--amber));
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    font-size: 24px;
+    transition: all 0.3s ease;
+    z-index: 1001;
+    position: relative;
+}
+
+.chat-toggle:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+.chat-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 350px;
+    height: 500px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: translateY(20px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    border: 2px solid var(--gold);
+}
+
+.chat-window.active {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+}
+
+.chat-header {
+    padding: 20px;
+    background: linear-gradient(135deg, var(--vermillion), var(--bronze));
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.chat-header h3 {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.chat-close {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.chat-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.chat-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: linear-gradient(to bottom, #FFF9F0, #F5F1E8);
+}
+
+.message {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    animation: fadeInMessage 0.3s ease;
+    max-width: 85%;
+}
+
+@keyframes fadeInMessage {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message.user {
+    align-self: flex-end;
+    flex-direction: row-reverse;
+}
+
+.message.admin {
+    align-self: flex-start;
+}
+
+.message-bubble {
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+    word-wrap: break-word;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.message.user .message-bubble {
+    background: var(--vermillion);
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.message.admin .message-bubble {
+    background: var(--parchment);
+    color: var(--ink);
+    border-bottom-left-radius: 5px;
+    border: 1px solid var(--bronze);
+}
+
+.message-time {
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 5px;
+    text-align: right;
+    font-family: 'Noto Serif SC', serif;
+}
+
+.chat-input-area {
+    padding: 20px;
+    border-top: 1px solid var(--bronze);
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    background: var(--parchment);
+}
+
+#chatInput {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--bronze);
+    border-radius: 25px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+    font-family: 'Noto Sans SC', sans-serif;
+    background: white;
+}
+
+#chatInput:focus {
+    border-color: var(--vermillion);
+    box-shadow: 0 0 0 2px rgba(227, 66, 52, 0.2);
+}
+
+#chatSend {
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--vermillion), var(--bronze));
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: 'Noto Serif SC', serif;
+}
+
+#chatSend:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#chatSend:disabled {
+    background: var(--text-secondary);
+    cursor: not-allowed;
+    transform: scale(1);
+}
+
+/* 聊天响应式 */
+@media (max-width: 768px) {
+    .chat-widget {
+        bottom: 20px;
+        right: 20px;
+    }
+
+    .chat-window {
+        width: 300px;
+        height: 400px;
+    }
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .nav-link {
+        font-size: 6vw;
+    }
+
+    .center-name h1 {
+        font-size: 8vw;
+        padding: 15px 25px;
+    }
+
+    .image-item {
+        width: 85%;
+    }
+
+    .image-caption {
+        font-size: 3vw;
+        padding: 8px 16px;
+    }
+
+    .intro-content {
+        padding: 30px 20px;
+        margin: 0 20px;
+    }
+
+    .intro-content h2 {
+        font-size: 5vw;
+    }
+
+    .intro-section h3 {
+        font-size: 3.5vw;
+    }
+
+    .intro-section p {
+        font-size: 2.5vw;
+    }
+
+    .back-link {
+        font-size: 3vw !important;
+    }
+
+    .detail-title h2 {
+        font-size: 5vw;
+        padding: 15px 25px;
+    }
+
+    .detail-gallery {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}
+
+/* 加载动画 */
+.fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 页面切换动画 */
+.page-transition {
+    animation: pageEnter 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

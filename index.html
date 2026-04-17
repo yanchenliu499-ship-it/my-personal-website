@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人网站</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="homepage">
+        <!-- 历史装饰元素 -->
+        <div class="history-decoration decoration-1">史</div>
+        <div class="history-decoration decoration-2">籍</div>
+        <div class="history-decoration decoration-3">志</div>
+
+        <nav class="nav-top">
+            <a href="works.html" class="nav-link">works</a>
+            <a href="photos.html" class="nav-link">photos</a>
+            <a href="introduce.html" class="nav-link">introduce</a>
+        </nav>
+
+        <div class="center-name">
+            <h1>刘彦辰</h1>
+        </div>
+
+        <div class="fullscreen-bg">
+            <img src="https://picsum.photos/1920/1080?random=1" alt="背景图片">
+        </div>
+    </div>
+
+    <!-- 聊天问答功能 -->
+    <div class="chat-widget" id="chatWidget">
+        <button class="chat-toggle" id="chatToggle">💬</button>
+        <div class="chat-window" id="chatWindow">
+            <div class="chat-header">
+                <h3>问答交流</h3>
+                <button class="chat-close" id="chatClose">×</button>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+                <div class="message admin">
+                    <div class="message-content">
+                        你好！我是刘彦辰，有什么想问的吗？
+                    </div>
+                </div>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="输入你的问题..." maxlength="500">
+                <button id="chatSend">发送</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
